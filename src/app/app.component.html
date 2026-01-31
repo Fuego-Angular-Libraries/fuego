@@ -1,0 +1,139 @@
+<div class="playground-container">
+  <header class="header">
+    <h1>Data Mask Playground</h1>
+    <p>Test the lightweight data mask library</p>
+  </header>
+
+  <main class="main-content">
+    <!-- Global Configuration -->
+    <section class="config-section">
+      <h2>Global Configuration</h2>
+      <div class="config-grid">
+        <div class="config-item">
+          <label>Mask Character</label>
+          <input
+            type="text"
+            [(ngModel)]="globalConfig.maskChar"
+            (change)="updateGlobalConfig()"
+            maxlength="1"
+          />
+        </div>
+        <div class="config-item">
+          <label>Start Length</label>
+          <input
+            type="number"
+            [(ngModel)]="globalConfig.startLength"
+            (change)="updateGlobalConfig()"
+            min="0"
+          />
+        </div>
+        <div class="config-item">
+          <label>End Length</label>
+          <input
+            type="number"
+            [(ngModel)]="globalConfig.endLength"
+            (change)="updateGlobalConfig()"
+            min="0"
+          />
+        </div>
+      </div>
+      <button (click)="resetGlobalConfig()" class="btn-secondary">Reset to Defaults</button>
+    </section>
+
+    <!-- Test Cases -->
+    <section class="test-section">
+      <h2>Test Cases</h2>
+
+      <!-- Phone Number -->
+      <div class="test-case">
+        <h3>Phone Number</h3>
+        <div class="test-row">
+          <input
+            type="text"
+            [(ngModel)]="testInputs.phone"
+            placeholder="Enter phone number"
+            class="test-input"
+          />
+          <button (click)="maskPhone()" class="btn-primary">Mask</button>
+        </div>
+        <div class="result" *ngIf="results.phone">
+          <strong>Result:</strong>
+          <code>{{ results.phone }}</code>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="test-case">
+        <h3>Email</h3>
+        <div class="test-row">
+          <input
+            type="text"
+            [(ngModel)]="testInputs.email"
+            placeholder="Enter email"
+            class="test-input"
+          />
+          <button (click)="maskEmail()" class="btn-primary">Mask</button>
+        </div>
+        <div class="result" *ngIf="results.email">
+          <strong>Result:</strong>
+          <code>{{ results.email }}</code>
+        </div>
+      </div>
+
+      <!-- Bank Account -->
+      <div class="test-case">
+        <h3>Bank Account</h3>
+        <div class="test-row">
+          <input
+            type="text"
+            [(ngModel)]="testInputs.account"
+            placeholder="Enter account number"
+            class="test-input"
+          />
+          <button (click)="maskAccount()" class="btn-primary">Mask</button>
+        </div>
+        <div class="result" *ngIf="results.account">
+          <strong>Result:</strong>
+          <code>{{ results.account }}</code>
+        </div>
+      </div>
+
+      <!-- Custom Configuration -->
+      <div class="test-case">
+        <h3>Custom Configuration</h3>
+        <div class="custom-config">
+          <div class="config-item">
+            <label>Mask Char</label>
+            <input
+              type="text"
+              [(ngModel)]="customOption.maskChar"
+              maxlength="1"
+            />
+          </div>
+          <div class="config-item">
+            <label>End Length</label>
+            <input
+              type="number"
+              [(ngModel)]="customOption.endLength"
+              min="0"
+            />
+          </div>
+        </div>
+        <div class="test-row">
+          <input
+            type="text"
+            [(ngModel)]="testInputs.custom"
+            placeholder="Enter value to mask"
+            class="test-input"
+          />
+          <button (click)="maskWithCustom()" class="btn-primary">Mask</button>
+        </div>
+        <div class="result" *ngIf="results.custom">
+          <strong>Result:</strong>
+          <code>{{ results.custom }}</code>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
