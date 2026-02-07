@@ -1,0 +1,29 @@
+<div class="documentation-layout" [class.aside-closed]="!isAsideOpen">
+  <!-- Overlay for mobile when aside is open -->
+  <div
+    class="aside-overlay"
+    *ngIf="isAsideOpen"
+    (click)="toggleAside()"
+  ></div>
+
+  <!-- Library Navigation Aside -->
+  <app-library-nav-aside
+    class="library-nav-aside"
+    [class.open]="isAsideOpen"
+    [isOpen]="isAsideOpen"
+    [libraries]="libraries"
+    [activeLibrary]="activeLibrary"
+    [activeSectionId]="activeSectionId"
+    [sections]="sections"
+    (librarySelected)="onLibrarySelected($event)"
+    (sectionSelected)="onSectionSelected($event)"
+    (toggleAside)="toggleAside()"
+  ></app-library-nav-aside>
+
+  <!-- Main Documentation Content -->
+  <main class="documentation-content">
+    <div class="docs-wrapper">
+      <ng-container #componentContainer></ng-container>
+    </div>
+  </main>
+</div>

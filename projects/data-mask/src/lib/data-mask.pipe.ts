@@ -1,4 +1,4 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { inject, Pipe, PipeTransform } from '@angular/core';
 import { DataMaskService } from './data-mask.service';
 import { IMaskOption, TMaskType } from './models/mask-option.model';
 
@@ -7,7 +7,16 @@ import { IMaskOption, TMaskType } from './models/mask-option.model';
   standalone: true
 })
 export class DataMaskPipe implements PipeTransform {
-  constructor(private maskService: DataMaskService) {}
+
+  private readonly _maskService: DataMaskService = inject(DataMaskService);
+
+  private readonly maskMap: Record<TMaskType, (value: string, option?: IMaskOption) => string> = {
+    phone: this._maskService.maskPhoneNumber.bind(this._maskService),
+    email: this._maskService.maskEmail.bind(this._maskService),
+    account: this._maskService.maskBankAccount.bind(this._maskService),
+    address: this._maskService.maskAddress.bind(this._maskService),
+  };
+
 
   /**
    * Transform a value using the data mask service
@@ -21,11 +30,13 @@ export class DataMaskPipe implements PipeTransform {
 
     switch (method) {
       case 'phone':
-        return this.maskService.maskPhoneNumber(value, option);
+        return this._maskService.maskPhoneNumber(value, option);
       case 'email':
-        return this.maskService.maskEmail(value, option);
+        return this._maskService.maskEmail(value, option);
       case 'account':
-        return this.maskService.maskBankAccount(value, option);
+        return this._maskService.maskBankAccount(value, option);
+      case 'address':
+        return this._maskService.maskAddress(value, option);
       default:
         return value;
     }

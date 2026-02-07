@@ -7,4 +7,4 @@ export interface IMaskOption {
   endLength?: number;
 }
 
-export type TMaskType = 'phone' | 'email' | 'account' | 'address' ;
+export type TMaskType = 'phone' | 'email' | 'account' | 'address' | 'document' | 'fullName' | 'creditCard' | 'generic';

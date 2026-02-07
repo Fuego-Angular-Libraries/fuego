@@ -1,0 +1,80 @@
+<!-- Search Bar in Navbar -->
+<button class="search-bar" (click)="openDialog()" aria-label="Abrir búsqueda (/)">
+  <svg class="search-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.35-4.35"></path>
+  </svg>
+  <span class="search-bar-placeholder">Buscar...</span>
+  <span class="search-bar-shortcut">/</span>
+</button>
+
+<!-- Search Dialog / Popup -->
+<div class="search-backdrop" *ngIf="isOpen" (click)="onBackdropClick()">
+  <div class="search-dialog" (click)="onDialogClick($event)">
+    <div class="search-header">
+      <div class="search-input-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Buscar librerías, características..."
+          [(ngModel)]="searchQuery"
+          (input)="onSearchChange()"
+          autofocus
+        />
+        <button class="close-btn" (click)="closeDialog()" aria-label="Cerrar búsqueda">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-content">
+      <div *ngIf="!searchQuery.trim()" class="search-empty">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+        </svg>
+        <p>Escribe para buscar librerías, características y secciones</p>
+      </div>
+
+      <div *ngIf="searchQuery.trim() && searchResults.length === 0" class="search-empty">
+        <p>No se encontraron resultados para "{{ searchQuery }}"</p>
+      </div>
+
+      <div *ngIf="searchResults.length > 0" class="search-results">
+        <div
+          *ngFor="let result of searchResults"
+          class="search-result-item"
+          [class.type-library]="result.type === 'library'"
+          [class.type-feature]="result.type === 'feature'"
+          [class.type-section]="result.type === 'section'"
+          (click)="onResultClick(result)"
+        >
+          <div class="result-type-badge">
+            {{ result.type }}
+          </div>
+          <div class="result-content">
+            <h3 class="result-title">{{ result.title }}</h3>
+            <p class="result-description">{{ result.description }}</p>
+          </div>
+          <svg class="result-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-footer">
+      <div class="search-hint">
+        <span class="hint-key">ESC</span>
+        <span class="hint-text">para cerrar</span>
+      </div>
+    </div>
+  </div>
+</div>

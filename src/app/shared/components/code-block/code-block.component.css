@@ -1,0 +1,142 @@
+.code-block-wrapper {
+  position: relative;
+}
+
+.copy-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: rgba(225, 70, 48, 0.1);
+  border: 1px solid rgba(225, 70, 48, 0.2);
+  border-radius: 6px;
+  color: rgba(225, 70, 48, 0.8);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+  z-index: 10;
+}
+
+.copy-button:hover {
+  background: rgba(225, 70, 48, 0.15);
+  border-color: rgba(225, 70, 48, 0.4);
+  color: #e14630;
+  transform: scale(1.05);
+}
+
+.copy-button:active {
+  transform: scale(0.98);
+}
+
+.copy-button.copied {
+  background: rgba(76, 175, 80, 0.15);
+  border-color: rgba(76, 175, 80, 0.4);
+  color: #4caf50;
+}
+
+.copy-button svg {
+  width: 16px;
+  height: 16px;
+}
+
+pre {
+  margin: 0;
+  padding: 1.5rem;
+  padding-top: 2.5rem;
+  overflow-x: auto;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(225, 70, 48, 0.15);
+  border-radius: 8px;
+}
+
+code {
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: #e8e8e8;
+  line-height: 1.6;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, rgba(225, 70, 48, 0.15) 0%, rgba(235, 128, 45, 0.08) 100%);
+  border: 1px solid rgba(225, 70, 48, 0.25);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(225, 70, 48, 0.1);
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.toast.toast-success {
+  border-color: rgba(225, 70, 48, 0.3);
+}
+
+.toast.toast-error {
+  border-color: rgba(225, 70, 48, 0.3);
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toast-success .toast-icon {
+  color: #e14630;
+}
+
+.toast-error .toast-icon {
+  color: #e14630;
+}
+
+.toast-message {
+  color: #bbb;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 768px) {
+  pre {
+    padding: 1rem;
+    padding-top: 2.25rem;
+  }
+
+  code {
+    font-size: 0.8rem;
+  }
+
+  .toast-container {
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+  }
+
+  .toast {
+    width: 100%;
+  }
+}
