@@ -1,18 +1,30 @@
+/**
+ * Application Routes
+ * Rutas principales de la aplicación con layout compartido
+ */
+
 import { Routes } from '@angular/router';
-import { HomeComponent } from './features/home/home.component';
-import { LibraryDocumentationComponent } from './features/documentation/pages/library-documentation/library-documentation.component';
+import { LayoutComponent } from './features/layout/layout.component';
+import { HOME_ROUTES } from './features/home/home.routes';
+import { DOCUMENTATION_ROUTES } from './features/documentation/documentation.routes';
 
 export const routes: Routes = [
   {
     path: '',
-    component: HomeComponent
+    component: LayoutComponent,
+    children: [
+      {
+        path: '',
+        children: HOME_ROUTES,
+      },
+      {
+        path: 'docs',
+        children: DOCUMENTATION_ROUTES,
+      },
+    ],
   },
   {
-    path: 'docs/library/:id',
-    component: LibraryDocumentationComponent
+    path: '**',
+    redirectTo: '',
   },
-  {
-    path: 'docs/library/:id/section/:sectionId',
-    component: LibraryDocumentationComponent
-  }
 ];

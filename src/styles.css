@@ -3,16 +3,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  /* Navbar Height */
-  --navbar-height: 64px;
+  /* ============= FONT SIZE BASE ============= */
+  font-size: clamp(14px, 2vw, 16px);
 
-  /* Color Palette */
+  /* ============= LAYOUT ============= */
+  --navbar-height: clamp(3rem, 8vh, 4rem);
+  --max-width-content: clamp(20rem, 90vw, 75rem);
+
+  /* ============= COLORS - PRIMARY ============= */
+  --color-primary: #e14630;
+  --color-primary-dark: #b92d19;
+  --color-primary-light: #f5a49a;
+  --color-primary-alpha-1: rgba(225, 70, 48, 0.08);
+  --color-primary-alpha-2: rgba(225, 70, 48, 0.15);
+  --color-primary-alpha-3: rgba(225, 70, 48, 0.3);
+
+  /* ============= COLORS - SECONDARY ============= */
+  --color-secondary: #eb8f2d;
+  --color-secondary-dark: #c67a1f;
+  --color-secondary-light: #f5c48a;
+  --color-secondary-alpha-1: rgba(235, 128, 45, 0.08);
+  --color-secondary-alpha-2: rgba(235, 128, 45, 0.15);
+  --color-secondary-alpha-3: rgba(235, 128, 45, 0.3);
+
+  /* ============= COLORS - TERTIARY ============= */
+  --color-tertiary: #b92d19;
+
+  /* ============= COLORS - NEUTRAL ============= */
   --color-black: #000000;
-  --color-primary: #e14630; /* Rojo Bermellón RGB(225, 70, 48) */
-  --color-secondary: #eb8f2d; /* Naranja Intenso RGB(235, 128, 45) */
-  --color-tertiary: #b92d19; /* Rojo Óxido RGB(185, 45, 25) */
-
-  /* Neutral Palette */
   --color-dark-bg: #0a0a0a;
   --color-dark-card: #1a1a1a;
   --color-dark-border: #2a2a2a;
@@ -20,22 +38,49 @@
   --color-text-secondary: #b0b0b0;
   --color-text-muted: #808080;
 
-  /* Spacing */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2rem;
-  --spacing-xl: 3rem;
-  --spacing-2xl: 4rem;
+  /* ============= SHADOWS ============= */
+  --shadow-xs: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 1rem 2.5rem rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 1.25rem 3rem rgba(0, 0, 0, 0.6);
+  --shadow-primary-sm: 0 0.25rem 0.75rem rgba(225, 70, 48, 0.1);
+  --shadow-primary-md: 0 0.75rem 1.5rem rgba(225, 70, 48, 0.2);
+  --shadow-primary-lg: 0 1.25rem 2.5rem rgba(225, 70, 48, 0.3);
+  --shadow-primary-xl: 0 1.5rem 3.5rem rgba(225, 70, 48, 0.4);
 
-  /* Border Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* ============= SPACING - FLUID ============= */
+  --spacing-xs: clamp(0.25rem, 1vw, 0.5rem);
+  --spacing-sm: clamp(0.5rem, 2vw, 1rem);
+  --spacing-md: clamp(0.75rem, 3vw, 1.5rem);
+  --spacing-lg: clamp(1rem, 4vw, 2rem);
+  --spacing-xl: clamp(1.5rem, 5vw, 3rem);
+  --spacing-2xl: clamp(2rem, 6vw, 4rem);
 
-  /* Transitions */
-  --transition-fast: 200ms ease-in-out;
-  --transition-normal: 300ms ease-in-out;
+  /* ============= BORDER RADIUS ============= */
+  --radius-none: 0px;
+  --radius-xs: clamp(2px, 0.25rem, 4px);
+  --radius-sm: clamp(3px, 0.375rem, 6px);
+  --radius-md: clamp(4px, 0.5rem, 8px);
+  --radius-lg: clamp(6px, 0.75rem, 12px);
+  --radius-xl: clamp(8px, 1rem, 16px);
+  --radius-full: 9999px;
+
+  /* ============= TRANSITIONS ============= */
+  --duration-fastest: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --easing-smooth: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fastest: var(--duration-fastest) ease-in-out;
+  --transition-fast: var(--duration-fast) ease-in-out;
+  --transition-normal: var(--duration-normal) ease-in-out;
+  --transition-slow: var(--duration-slow) ease-in-out;
+
+  /* ============= BACKDROP ============= */
+  --backdrop-blur-sm: blur(4px);
+  --backdrop-blur-md: blur(8px);
+  --backdrop-blur-lg: blur(12px);
 }
 
 * {
@@ -68,17 +113,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 8vw, 3.5rem);
   line-height: 1.1;
 }
 
 h2 {
-  font-size: 2.5rem;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
   line-height: 1.2;
 }
 
 h3 {
-  font-size: 1.75rem;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
 }
 
 p {

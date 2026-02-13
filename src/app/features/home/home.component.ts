@@ -1,124 +1,119 @@
-import { Component, AfterViewInit } from '@angular/core';
+import { Component, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-
-interface Library {
-  id: string;
-  name: string;
-  description: string;
-  icon: string;
-  features: string[];
-  version: string;
-  status: 'stable' | 'beta' | 'alpha';
-  badge?: string;
-}
-
-interface Feature {
-  icon: string;
-  title: string;
-  description: string;
-}
+import {
+  SectionHeaderComponent,
+  FeatureCardComponent,
+  LibraryCardComponent,
+  ButtonComponent,
+} from '../../shared/components';
+import {
+  NavigationService,
+  ScrollAnimationService,
+} from '../../core/services';
+import type { Library, Feature } from '../../core/models';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    SectionHeaderComponent,
+    FeatureCardComponent,
+    LibraryCardComponent,
+    ButtonComponent,
+  ],
   templateUrl: './home.component.html',
-  styleUrls: ['./home.component.css']
+  styleUrls: ['./home.component.css'],
 })
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent implements AfterViewInit, OnDestroy {
   libraries: Library[] = [
     {
       id: 'data-mask',
       name: 'Data Mask',
-      description: 'Librería para enmascarar datos sensibles como números de teléfono, emails y cuentas bancarias.',
+      description:
+        'Secure masking for sensitive data types. Supports phone numbers, emails, bank accounts, documents, credit cards, and more.',
       icon: '🔐',
       features: [
-        'Enmascaramiento de teléfonos',
-        'Enmascaramiento de emails',
-        'Enmascaramiento de cuentas bancarias',
-        'Configuración global y personalizada',
-        'Lightweight y performante'
+        'Phone & email masking',
+        'Bank accounts & documents',
+        'Credit cards & IP addresses',
+        'Custom configuration',
+        'Pipe & Service API',
+        'Production-ready',
       ],
       version: '1.0.0',
       status: 'stable',
-      badge: 'Seguridad'
-    }
+    },
   ];
 
   features: Feature[] = [
     {
       icon: '⚡',
-      title: 'Rendimiento',
-      description: 'Librerías optimizadas con tamaño mínimo y máxima eficiencia'
+      title: 'Performance',
+      description: 'Optimized and lightweight with minimal footprint',
     },
     {
       icon: '🔒',
-      title: 'Seguridad',
-      description: 'Enfoque en protección de datos sensibles y mejores prácticas'
+      title: 'Security First',
+      description: 'Built with data protection and best practices',
     },
     {
       icon: '📦',
       title: 'Modular',
-      description: 'Usa solo lo que necesitas sin dependencias innecesarias'
+      description: 'Use only what you need, no bloat',
     },
-    {
-      icon: '📚',
-      title: 'Documentado',
-      description: 'API clara con ejemplos completos y fáciles de seguir'
-    },
-    {
-      icon: '✨',
-      title: 'Moderno',
-      description: 'Construido con Angular 19+ y TypeScript latest'
-    },
-    {
-      icon: '🔄',
-      title: 'Mantenido',
-      description: 'Actualizaciones regulares y soporte activo de la comunidad'
-    }
   ];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private navigationService: NavigationService,
+    private scrollAnimationService: ScrollAnimationService
+  ) {}
 
   ngAfterViewInit(): void {
+    this.ensureVideoLoop();
     this.observeElements();
   }
 
-  private observeElements(): void {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animated');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-      }
-    );
-
-    // Observar elementos con animación
-    const animatedElements = document.querySelectorAll(
-      '.library-card, .feature-item, .section-header, .cta-section'
-    );
-    animatedElements.forEach((el) => observer.observe(el));
+  ngOnDestroy(): void {
+    this.scrollAnimationService.unobserveAll();
   }
 
-  scrollToSection(sectionId: string): void {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+  /**
+   * Asegurar que el video se reproduce en loop
+   */
+  private ensureVideoLoop(): void {
+    const video = document.querySelector('.hero-video') as HTMLVideoElement;
+    if (video) {
+      video.loop = true;
+      video.muted = true;
+      video.play().catch(() => {
+        // Autoplay puede ser bloqueado por el navegador
+      });
     }
   }
 
+  /**
+   * Observar elementos para animaciones en scroll
+   */
+  private observeElements(): void {
+    this.scrollAnimationService.observeElements(
+      '.library-card, .feature-item, .section-header, .cta-section'
+    );
+  }
+
+  /**
+   * Desplazar a una sección
+   */
+  scrollToSection(sectionId: string): void {
+    this.navigationService.scrollToSection(sectionId);
+  }
+
+  /**
+   * Abrir documentación de una librería
+   */
   openLibraryDocs(libraryId: string): void {
-    this.router.navigate(['/docs/library', libraryId]).then(() => {
-      // Scroll to top of window
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    this.navigationService.navigateTo(`/docs/library/${libraryId}`);
   }
 }

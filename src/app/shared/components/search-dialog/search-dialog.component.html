@@ -1,10 +1,10 @@
 <!-- Search Bar in Navbar -->
-<button class="search-bar" (click)="openDialog()" aria-label="Abrir búsqueda (/)">
+<button class="search-bar" (click)="openDialog()" aria-label="Open search (/)">
   <svg class="search-bar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
     <circle cx="11" cy="11" r="8"></circle>
     <path d="m21 21-4.35-4.35"></path>
   </svg>
-  <span class="search-bar-placeholder">Buscar...</span>
+  <span class="search-bar-placeholder">Search...</span>
   <span class="search-bar-shortcut">/</span>
 </button>
 
@@ -20,12 +20,12 @@
         <input
           type="text"
           class="search-input"
-          placeholder="Buscar librerías, características..."
+          placeholder="Search libraries, features..."
           [(ngModel)]="searchQuery"
           (input)="onSearchChange()"
           autofocus
         />
-        <button class="close-btn" (click)="closeDialog()" aria-label="Cerrar búsqueda">
+        <button class="close-btn" (click)="closeDialog()" aria-label="Close search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -40,11 +40,11 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.35-4.35"></path>
         </svg>
-        <p>Escribe para buscar librerías, características y secciones</p>
+        <p>Type to search libraries, features and sections</p>
       </div>
 
       <div *ngIf="searchQuery.trim() && searchResults.length === 0" class="search-empty">
-        <p>No se encontraron resultados para "{{ searchQuery }}"</p>
+        <p>No results found for "{{ searchQuery }}"</p>
       </div>
 
       <div *ngIf="searchResults.length > 0" class="search-results">

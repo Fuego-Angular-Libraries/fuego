@@ -1,86 +1,23 @@
 <!-- Introduction Section -->
 <section id="introduction" data-section="introduction" class="doc-section">
-  <h2>Bienvenido a Data Mask</h2>
-  <p>
-    Data Mask es una librería Angular ligera y performante diseñada para enmascarar datos sensibles de forma segura y configurable.
-  </p>
-
-  <div class="features-list">
-    <h3>Con Data Mask puedes:</h3>
-    <ul>
-      <li>
-        <span class="feature-icon">📱</span>
-        <span>Enmascarar números de teléfono de forma inteligente</span>
-      </li>
-      <li>
-        <span class="feature-icon">📧</span>
-        <span>Ocultar emails sensibles manteniendo identificabilidad</span>
-      </li>
-      <li>
-        <span class="feature-icon">🏦</span>
-        <span>Proteger números de cuenta bancaria con patrones seguros</span>
-      </li>
-      <li>
-        <span class="feature-icon">⚙️</span>
-        <span>Personalizar el formato de enmascaramiento según necesidad</span>
-      </li>
-      <li>
-        <span class="feature-icon">🔒</span>
-        <span>Implementar políticas de seguridad globales en tu app</span>
-      </li>
-    </ul>
-  </div>
-
-  <div class="highlight-box">
-    <h3>¿Por qué Data Mask?</h3>
-    <p>
-      En aplicaciones modernas, la privacidad es fundamental. Data Mask proporciona una solución elegante para enmascarar datos sensibles sin comprometer la experiencia del usuario.
-    </p>
-  </div>
+  <h2>Data Mask</h2>
+  <p>Mask sensitive data with one line of code. Compatible with templates (pipe) or components (service).</p>
 </section>
 
 <!-- Installation Section -->
 <section id="installation" data-section="installation" class="doc-section">
-  <h2>Instalación</h2>
-
-  <div class="installation-method">
-    <h3>Con NPM</h3>
-    <app-code-block [code]="codeInstallNpm"></app-code-block>
-  </div>
-
-  <div class="installation-method">
-    <h3>Con Yarn</h3>
-    <app-code-block [code]="codeInstallYarn"></app-code-block>
-  </div>
-
-  <div class="installation-method">
-    <h3>Con PNPM</h3>
-    <app-code-block [code]="codeInstallPnpm"></app-code-block>
-  </div>
-
-  <div class="requirements-box">
-    <h3>Requisitos</h3>
-    <ul>
-      <li><strong>Angular:</strong> 15+ (recomendado 19+)</li>
-      <li><strong>TypeScript:</strong> 4.8+</li>
-      <li><strong>Node.js:</strong> 16+</li>
-    </ul>
-  </div>
-
-  <div class="info-box">
-    <h3>Próximo paso</h3>
-    <p>Una vez instalado, dirígete a <strong>Inicio Rápido</strong> para aprender cómo usar Data Mask en tu aplicación.</p>
-  </div>
+  <h2>Installation</h2>
+  <app-code-block [code]="codeInstallNpm"></app-code-block>
 </section>
 
 <!-- Quick Start Section -->
 <section id="quick-start" data-section="quick-start" class="doc-section">
-  <h2>Inicio Rápido</h2>
+  <h2>Quick Start</h2>
 
   <div class="step">
     <div class="step-number">1</div>
     <div class="step-content">
-      <h3>Importa el módulo</h3>
+      <h3>Import</h3>
       <app-code-block [code]="codeImport"></app-code-block>
     </div>
   </div>
@@ -88,7 +25,7 @@
   <div class="step">
     <div class="step-number">2</div>
     <div class="step-content">
-      <h3>Usa la directiva en tu template</h3>
+      <h3>Use in your template</h3>
       <app-code-block [code]="codeBasicPhone"></app-code-block>
     </div>
   </div>
@@ -96,210 +33,375 @@
   <div class="step">
     <div class="step-number">3</div>
     <div class="step-content">
-      <h3>¡Listo!</h3>
-      <p>Tu dato ahora está protegido: <code class="inline-code">+34 912 ***  ***</code></p>
+      <h3>✨ Done</h3>
+      <p><code class="inline-code">+34 912 345 678</code> becomes <code class="inline-code">+34 912 *** ***</code></p>
     </div>
   </div>
+</section>
 
-  <div class="example-preview">
-    <h3>Ejemplos Básicos</h3>
+<!-- How to Use Section -->
+<section id="how-to-use" data-section="how-to-use" class="doc-section">
+  <h2>Two Ways to Use</h2>
 
-    <div class="preview-item">
-      <div class="preview-label">Teléfono:</div>
-      <div class="preview-result">
-        <code>appDataMask="phone"</code>
-        <span class="masked">+34 912 *** ***</span>
+  <div class="approach-grid">
+    <div class="approach-card">
+      <h4>🎯 In Templates (PIPE)</h4>
+      <p>The simplest way. One line.</p>
+      <app-code-block [code]="codeExamplePhone"></app-code-block>
+      <div class="approach-features">
+        <p><strong>Ideal for:</strong> Display data directly without logic.</p>
       </div>
     </div>
 
-    <div class="preview-item">
-      <div class="preview-label">Email:</div>
-      <div class="preview-result">
-        <code>appDataMask="email"</code>
-        <span class="masked">u***&#64;ejemplo.com</span>
+    <div class="approach-card">
+      <h4>⚙️ In Components (SERVICE)</h4>
+      <p>For custom logic.</p>
+      <app-code-block [code]="codeService"></app-code-block>
+      <div class="approach-features">
+        <p><strong>Ideal for:</strong> Complex transformations or validations.</p>
       </div>
     </div>
-
-    <div class="preview-item">
-      <div class="preview-label">Banco:</div>
-      <div class="preview-result">
-        <code>appDataMask="bank"</code>
-        <span class="masked">ES91 2100 #### #### ####</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="tips-box">
-    <h3>💡 Tips</h3>
-    <ul>
-      <li>Puedes combinar múltiples directivas en el mismo elemento</li>
-      <li>El enmascaramiento se aplica automáticamente sin afectar el DOM</li>
-      <li>Compatible con binding, interpolación y formularios reactivos</li>
-    </ul>
   </div>
 </section>
 
 <!-- API Reference Section -->
 <section id="api-reference" data-section="api-reference" class="doc-section">
-  <h2>Referencia de API</h2>
-
-  <div class="directive-section">
-    <h3>Directiva: appDataMask</h3>
-    <p>Directiva principal para enmascarar datos en templates.</p>
-
-    <div class="signature">
-      <code>&#64;Directive appDataMask: string</code>
-    </div>
-
-    <div class="params-table">
-      <div class="param">
-        <div class="param-name">appDataMask</div>
-        <div class="param-type">string</div>
-        <div class="param-desc">Tipo de enmascaramiento: 'phone' | 'email' | 'bank' | 'custom'</div>
-      </div>
-
-      <div class="param">
-        <div class="param-name">format</div>
-        <div class="param-type">string</div>
-        <div class="param-desc">Formato personalizado para el enmascaramiento (opcional)</div>
-      </div>
-
-      <div class="param">
-        <div class="param-name">preserveLength</div>
-        <div class="param-type">boolean</div>
-        <div class="param-desc">Mantener la longitud del original (default: true)</div>
-      </div>
-
-      <div class="param">
-        <div class="param-name">maskChar</div>
-        <div class="param-type">string</div>
-        <div class="param-desc">Carácter a usar para enmascarar (default: '*')</div>
-      </div>
-    </div>
-  </div>
+  <h2>API</h2>
 
   <div class="types-section">
-    <h3>Tipos Soportados</h3>
-
-    <div class="type-card">
-      <h4>phone</h4>
-      <p>Enmascaramiento de números de teléfono</p>
-      <div class="example">
-        <div><strong>Input:</strong> <code>+34 912 345 678</code></div>
-        <div><strong>Output:</strong> <code>+34 912 *** ***</code></div>
+    <h3>Available Types</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem;">
+      <div class="type-card">
+        <h4>📱 phone</h4>
+        <p><code>+34 912 345 678</code> → <code>+34 912 ** ****</code></p>
       </div>
-    </div>
-
-    <div class="type-card">
-      <h4>email</h4>
-      <p>Enmascaramiento de direcciones de correo</p>
-      <div class="example">
-        <div><strong>Input:</strong> <code>usuario&#64;ejemplo.com</code></div>
-        <div><strong>Output:</strong> <code>u***&#64;ejemplo.com</code></div>
+      <div class="type-card">
+        <h4>📧 email</h4>
+        <p><code>usuario&#64;ejemplo.com</code> → <code>u***&#64;ejemplo.com</code></p>
       </div>
-    </div>
-
-    <div class="type-card">
-      <h4>bank</h4>
-      <p>Enmascaramiento de números de cuenta bancaria</p>
-      <div class="example">
-        <div><strong>Input:</strong> <code>ES91 2100 0418 4502 0005 1332</code></div>
-        <div><strong>Output:</strong> <code>ES91 2100 #### #### #### ####</code></div>
+      <div class="type-card">
+        <h4>🏦 account</h4>
+        <p><code>ES91 2100 0418</code> → <code>ES91 2100 ****</code></p>
+      </div>
+      <div class="type-card">
+        <h4>📍 address</h4>
+        <p><code>Calle Principal 123</code> → <code>Calle P******* 123</code></p>
+      </div>
+      <div class="type-card">
+        <h4>📄 document</h4>
+        <p><code>12345678A</code> → <code>12****** A</code></p>
+      </div>
+      <div class="type-card">
+        <h4>👤 fullName</h4>
+        <p><code>Juan Pérez García</code> → <code>J** P**** G****</code></p>
+      </div>
+      <div class="type-card">
+        <h4>💳 creditCard</h4>
+        <p><code>4532 1234 5678 9010</code> → <code>4532 1*** **** 9010</code></p>
+      </div>
+      <div class="type-card">
+        <h4>🌐 ipAddress</h4>
+        <p><code>192.168.1.100</code> → <code>192.*.*.*</code></p>
+      </div>
+      <div class="type-card">
+        <h4>🔗 url</h4>
+        <p><code>https://example.com</code> → masked credentials &amp; path</p>
+      </div>
+      <div class="type-card">
+        <h4>🔐 password</h4>
+        <p><code>myPassword123</code> → <code>*************</code></p>
       </div>
     </div>
   </div>
 
   <div class="methods-section">
-    <h3>Métodos Públicos</h3>
-
-    <div class="method">
-      <div class="method-sig">
-        <code>unmask(value: string): string</code>
+    <h3>Service Methods</h3>
+    <div style="display: grid; gap: 1rem;">
+      <div class="method">
+        <code>maskPhoneNumber(value, options?)</code>
       </div>
-      <p>Retorna el valor original sin enmascarar</p>
-    </div>
-
-    <div class="method">
-      <div class="method-sig">
-        <code>mask(value: string, type: string): string</code>
+      <div class="method">
+        <code>maskEmail(value, options?)</code>
       </div>
-      <p>Enmasca manualmente un valor</p>
+      <div class="method">
+        <code>maskBankAccount(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskAddress(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskDocument(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskFullName(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskCreditCard(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskGeneric(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskIPAddress(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskURL(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>maskPassword(value, options?)</code>
+      </div>
+      <div class="method">
+        <code>setGlobalMaskOption(option)</code>
+      </div>
+      <div class="method">
+        <code>getGlobalMaskOption()</code>
+      </div>
     </div>
+  </div>
+
+  <div class="options-detail">
+    <h4>Options (IMaskOption)</h4>
+    <ul>
+      <li><code>maskChar</code>: Character to use (default: '*')</li>
+      <li><code>startLength</code>: Visible characters at start (default: 0)</li>
+      <li><code>endLength</code>: Visible characters at end (default: 4)</li>
+    </ul>
   </div>
 </section>
 
 <!-- Examples Section -->
 <section id="examples" data-section="examples" class="doc-section">
-  <h2>Ejemplos de Uso</h2>
+  <h2>Examples</h2>
 
   <div class="example-group">
-    <h3>Enmascarar Teléfono</h3>
+    <h3>Phone</h3>
     <div class="example-card">
       <div class="example-code">
-        <div class="code-label">Template:</div>
         <app-code-block [code]="codeExamplePhone"></app-code-block>
       </div>
       <div class="example-result">
-        <div class="code-label">Resultado:</div>
-        <p>Teléfono: <span class="masked">+34 912 *** ***</span></p>
+        <span class="masked">+34 912 ** ****</span>
       </div>
     </div>
   </div>
 
   <div class="example-group">
-    <h3>Enmascarar Email</h3>
+    <h3>Email</h3>
     <div class="example-card">
       <div class="example-code">
-        <div class="code-label">Template:</div>
         <app-code-block [code]="codeExampleEmail"></app-code-block>
       </div>
       <div class="example-result">
-        <div class="code-label">Resultado:</div>
-        <p>Email: <span class="masked">u***&#64;ejemplo.com</span></p>
+        <span class="masked">usuario&#64;ejemplo.com → u***&#64;ejemplo.com</span>
       </div>
     </div>
   </div>
 
   <div class="example-group">
-    <h3>Enmascarar Cuenta Bancaria</h3>
+    <h3>Bank Account</h3>
     <div class="example-card">
       <div class="example-code">
-        <div class="code-label">Template:</div>
         <app-code-block [code]="codeExampleBank"></app-code-block>
       </div>
       <div class="example-result">
-        <div class="code-label">Resultado:</div>
-        <p>Cuenta: <span class="masked">ES91 2100 #### ####</span></p>
+        <span class="masked">ES91 2100 ****</span>
       </div>
     </div>
   </div>
 
   <div class="example-group">
-    <h3>Con Binding Dinámico</h3>
+    <h3>Document</h3>
     <div class="example-card">
       <div class="example-code">
-        <div class="code-label">Component:</div>
-        <app-code-block [code]="codeComponentBinding"></app-code-block>
-        <div class="code-label">Template:</div>
-        <app-code-block [code]="codeTemplateBinding"></app-code-block>
+        <app-code-block [code]="codeExampleDialog"></app-code-block>
       </div>
       <div class="example-result">
-        <div class="code-label">Resultado:</div>
-        <p><span class="masked">+34 912 *** ***</span></p>
+        <span class="masked">12****** A</span>
       </div>
     </div>
   </div>
 
   <div class="example-group">
-    <h3>En Formularios Reactivos</h3>
+    <h3>Full Name</h3>
     <div class="example-card">
       <div class="example-code">
-        <div class="code-label">Template:</div>
+        <app-code-block [code]="codeExampleFullName"></app-code-block>
+      </div>
+      <div class="example-result">
+        <span class="masked">J** P**** G****</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-group">
+    <h3>Credit Card</h3>
+    <div class="example-card">
+      <div class="example-code">
+        <app-code-block [code]="codeExampleCreditCard"></app-code-block>
+      </div>
+      <div class="example-result">
+        <span class="masked">4532 1*** **** 9010</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-group">
+    <h3>IP Address</h3>
+    <div class="example-card">
+      <div class="example-code">
+        <app-code-block [code]="codeExampleIP"></app-code-block>
+      </div>
+      <div class="example-result">
+        <span class="masked">192.*.*.*</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-group">
+    <h3>URL</h3>
+    <div class="example-card">
+      <div class="example-code">
+        <app-code-block [code]="codeExampleURL"></app-code-block>
+      </div>
+      <div class="example-result">
+        <span class="masked">https://example.com/path</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-group">
+    <h3>Password</h3>
+    <div class="example-card">
+      <div class="example-code">
+        <app-code-block [code]="codeExamplePassword"></app-code-block>
+      </div>
+      <div class="example-result">
+        <span class="masked">*************</span>
+      </div>
+    </div>
+  </div>
+    <div class="example-card">
+      <div class="example-code">
         <app-code-block [code]="codeFormReactive"></app-code-block>
       </div>
       <div class="example-result">
-        <div class="code-label">Nota:</div>
-        <p>El enmascaramiento se aplica visualmente sin afectar el valor del formulario</p>
+        <p>The pipe applies without affecting the actual form value</p>
+      </div>
+    </div>
+
+  <div class="example-group">
+    <h3>With Dynamic Binding</h3>
+    <div class="example-card">
+      <div class="example-code">
+        <app-code-block [code]="codeComponentBinding"></app-code-block>
+        <app-code-block [code]="codeTemplateBinding"></app-code-block>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Playground Section -->
+<section id="playground" data-section="playground" class="doc-section">
+  <h2>🎮 Interactive Playground</h2>
+  <p>Test in real time how your data will be masked with different configurations:</p>
+
+  <div class="playground-container">
+    <div class="playground-form">
+      <div class="form-group">
+        <label for="playgroundInput">Value to mask:</label>
+        <input
+          id="playgroundInput"
+          type="text"
+          [(ngModel)]="playgroundValue"
+          (input)="updatePlaygroundResult()"
+          placeholder="E.g.: +34 912 345 678"
+          class="playground-input"
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Masking type:</label>
+        <div class="custom-dropdown" (click)="toggleDropdown()" (blur)="closeDropdown()" tabindex="0">
+          <button class="dropdown-trigger" type="button">
+            <span class="dropdown-label">
+              {{ (maskTypes | find: playgroundMaskType)?.label || 'Select type' }}
+            </span>
+            <svg class="dropdown-icon" [class.open]="isDropdownOpen" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+              <path fill="currentColor" d="M2.5 4.5l3.5 3 3.5-3"/>
+            </svg>
+          </button>
+
+          <div class="dropdown-menu" [class.visible]="isDropdownOpen">
+            <div class="dropdown-content">
+              <button
+                *ngFor="let type of maskTypes"
+                type="button"
+                class="dropdown-option"
+                [class.selected]="playgroundMaskType === type.value"
+                (click)="selectMaskType(type)"
+              >
+                {{ type.label }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="maskCharInput">Mask character:</label>
+        <input
+          id="maskCharInput"
+          type="text"
+          [(ngModel)]="playgroundMaskChar"
+          (input)="updatePlaygroundResult()"
+          maxlength="1"
+          placeholder="*"
+          class="playground-input"
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="startLengthInput">Visible chars at start:</label>
+          <input
+            id="startLengthInput"
+            type="number"
+            [(ngModel)]="playgroundStartLength"
+            (input)="updatePlaygroundResult()"
+            min="0"
+            class="playground-input"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="endLengthInput">Visible chars at end:</label>
+          <input
+            id="endLengthInput"
+            type="number"
+            [(ngModel)]="playgroundEndLength"
+            (input)="updatePlaygroundResult()"
+            min="0"
+            class="playground-input"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="playground-result">
+      <div class="result-box">
+        <h3>Result:</h3>
+        <div class="result-output">
+          <code>{{ playgroundResult || '(no result)' }}</code>
+        </div>
+      </div>
+
+      <div class="defaults-box">
+        <p><strong>Default values:</strong></p>
+        <ul>
+          <li>Character: <code>*</code></li>
+          <li>Start visible: <code>0</code></li>
+          <li>End visible: <code>4</code></li>
+        </ul>
       </div>
     </div>
   </div>
@@ -307,64 +409,31 @@
 
 <!-- Advanced Section -->
 <section id="advanced" data-section="advanced" class="doc-section">
-  <h2>Uso Avanzado</h2>
+  <h2>Advanced</h2>
 
   <div class="feature-section">
-    <h3>Configuración Global</h3>
-    <p>Personaliza el comportamiento de Data Mask en toda tu aplicación:</p>
-
+    <h3>Global Configuration in app.config</h3>
+    <p>Configure Data Mask in your application from the start with an APP_INITIALIZER:</p>
     <app-code-block [code]="codeConfigGlobal"></app-code-block>
+    <p style="margin-top: 1rem; color: var(--color-text-secondary);">
+      ✨ This way, from your app's startup, all maskings will use these default options.
+    </p>
   </div>
 
   <div class="feature-section">
-    <h3>Formato Personalizado</h3>
-    <p>Define patrones específicos para tus datos:</p>
-
+    <h3>Override Configuration Per Use</h3>
+    <p>When you need different options in a specific case:</p>
     <app-code-block [code]="codeFormatCustom"></app-code-block>
-  </div>
-
-  <div class="feature-section">
-    <h3>Control Granular</h3>
-    <p>Controla qué caracteres se enmascaran:</p>
-
-    <app-code-block [code]="codeControlGranular"></app-code-block>
-  </div>
-
-  <div class="feature-section">
-    <h3>Servicios de Enmascaramiento</h3>
-    <p>Usa el servicio de forma programática:</p>
-
-    <app-code-block [code]="codeService"></app-code-block>
+    <p style="margin-top: 1rem; color: var(--color-text-secondary);">Specific options always take precedence over global settings.</p>
   </div>
 
   <div class="best-practices">
-    <h3>🎯 Mejores Prácticas</h3>
+    <h3>🎯 Tips</h3>
     <ul>
-      <li>
-        <strong>Mantén los datos originales seguros:</strong> El enmascaramiento es solo visual, almacena los datos reales de forma segura en el backend
-      </li>
-      <li>
-        <strong>Configura globalmente:</strong> Define los patrones de enmascaramiento una sola vez en tu aplicación
-      </li>
-      <li>
-        <strong>Usa en capas:</strong> Aplica enmascaramiento en display, pero mantén datos sensibles encriptados en almacenamiento
-      </li>
-      <li>
-        <strong>Prueba con datos reales:</strong> Asegúrate de que el enmascaramiento funciona con tus patrones específicos
-      </li>
-      <li>
-        <strong>Accesibilidad:</strong> Los datos enmascarados pueden afectar a usuarios con lectores de pantalla, considera alternativas
-      </li>
-    </ul>
-  </div>
-
-  <div class="performance-tips">
-    <h3>⚡ Optimización de Rendimiento</h3>
-    <ul>
-      <li>Data Mask usa memoization para evitar cálculos repetidos</li>
-      <li>Compatible con OnPush change detection para mejor rendimiento</li>
-      <li>Cero overhead cuando no hay datos a enmascarar</li>
-      <li>Tree-shakeable: solo importa lo que necesitas</li>
+      <li><strong>Pipe:</strong> To display data in templates. Simple and fast.</li>
+      <li><strong>APP_INITIALIZER:</strong> Configure globally once. Clean and elegant.</li>
+      <li><strong>Backend:</strong> Masking is visual. Protect your data on the server.</li>
+      <li><strong>Accessibility:</strong> Consider users with screen readers.</li>
     </ul>
   </div>
 </section>

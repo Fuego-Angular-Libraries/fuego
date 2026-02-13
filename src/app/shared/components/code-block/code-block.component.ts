@@ -32,22 +32,29 @@ export class CodeBlockComponent implements OnDestroy {
     if (!this.code) return;
 
     navigator.clipboard.writeText(this.code).then(() => {
-      this.showToast('Elemento copiado en el portapapeles', 'success');
+      this.showToast('Code copied to clipboard', 'success');
       this.updateButtonState(button);
     }).catch(() => {
-      this.showToast('Error al copiar', 'error');
+      this.showToast('Error copying code', 'error');
     });
   }
 
   private updateButtonState(button: HTMLElement): void {
-    const originalText = button.innerHTML;
-    button.classList.add('copied');
-    button.innerHTML = '✓';
+    // Prevent multiple rapid clicks
+    if (button.classList.contains('copied')) {
+      return;
+    }
 
-    setTimeout(() => {
-      button.classList.remove('copied');
-      button.innerHTML = originalText;
-    }, 2000);
+    button.classList.add('copied');
+    button.dataset['state'] = 'copied';
+
+    // Use requestAnimationFrame to ensure DOM is updated before timeout
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        button.classList.remove('copied');
+        button.dataset['state'] = 'idle';
+      }, 2000);
+    });
   }
 
   private showToast(message: string, type: 'success' | 'error'): void {

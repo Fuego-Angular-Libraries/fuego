@@ -1,63 +1,170 @@
 # DataMask
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0.
+Ultra-lightweight data masking library for Angular. Mask sensitive information with zero overhead.
 
-## Code scaffolding
+## Plug and Play
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Get started in 30 seconds.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Installation
 
 ```bash
-ng generate --help
+npm install data-mask
 ```
 
-## Building
+### Service
 
-To build the library, run:
+```typescript
+import { Component, inject } from '@angular/core';
+import { DataMaskService } from 'data-mask';
 
-```bash
-ng build data-mask
+@Component({
+  selector: 'app-example',
+  template: `<p>{{ masked }}</p>`
+})
+export class ExampleComponent {
+  private mask = inject(DataMaskService);
+  masked = this.mask.maskEmail('john.doe@example.com');  // j***@example.com
+}
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
+### Pipe
 
-### Publishing the Library
-
-Once the project is built, you can publish your library by following these steps:
-
-1. Navigate to the `dist` directory:
-   ```bash
-   cd dist/data-mask
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```html
+{{ 'john.doe@example.com' | mask: 'email' }}
+{{ '+1234567890' | mask: 'phone' }}
+{{ 'mySecret123' | mask }}  <!-- Uses 'generic' by default -->
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## API
 
-```bash
-ng e2e
+Complete reference for all methods and configuration.
+
+### Methods
+
+| Method | Description | Example |
+|--------|-------------|---------|
+| `maskEmail()` | Masks local part, preserves domain | `john@example.com` → `j***@example.com` |
+| `maskPhoneNumber()` | Phone number masking | `+1234567890` → `+****567890` |
+| `maskBankAccount()` | Account number masking | `123456789012` → `1****89012` |
+| `maskCreditCard()` | Card number masking | `4532015112830366` → `4****830366` |
+| `maskDocument()` | ID/passport masking | `A1234567B` → `A*****67B` |
+| `maskFullName()` | Masks each word separately | `John Smith` → `J*** S****` |
+| `maskAddress()` | Address masking | `123 Main St` → `1**** M** S*` |
+| `maskIPAddress()` | IP masking (preserves first octet) | `192.168.1.1` → `192.*.*.*` |
+| `maskURL()` | URL masking (preserves protocol & domain) | `https://user:pass@example.com/path` → `https://**:**@example.com/****` |
+| `maskPassword()` | Complete masking | `SecurePass123` → `*************` |
+| `maskGeneric()` | Generic string masking | `MySecret` → `M*****t` |
+
+### IMaskOption Model
+
+```typescript
+interface IMaskOption {
+  maskChar?: string;      // Character to display (default: '*')
+  startLength?: number;   // Visible characters at start (default: 1)
+  endLength?: number;     // Visible characters at end (default: 4)
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+**Example:**
+```typescript
+const options: IMaskOption = {
+  maskChar: '#',
+  startLength: 2,
+  endLength: 3
+};
 
-## Additional Resources
+service.maskEmail('john.doe@example.com', options);  // jo###@example.com
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Configuration
+
+**Default values:**
+```typescript
+{ maskChar: '*', startLength: 1, endLength: 4 }
+```
+
+**Global configuration via provider (recommended):**
+```typescript
+// main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { DATA_MASK_CONFIG } from 'data-mask';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    { provide: DATA_MASK_CONFIG, useValue: { maskChar: '#', endLength: 2 } }
+  ]
+});
+```
+
+**Runtime configuration:**
+```typescript
+const service = inject(DataMaskService);
+
+// Set global defaults
+service.setGlobalMaskOption({ maskChar: '#', startLength: 1, endLength: 2 });
+
+// Get current configuration
+const config = service.getGlobalMaskOption();
+
+// Override per call
+service.maskEmail('john@example.com', { maskChar: '*' });  // ja***@example.com
+```
+
+**Option precedence:**
+1. Call options (highest)
+2. Global options
+3. Default options (lowest)
+
+### Pipe Usage
+
+Supported types: `'phone'`, `'email'`, `'account'`, `'address'`, `'document'`, `'fullName'`, `'creditCard'`, `'ipAddress'`, `'url'`, `'password'`, `'generic'`
+
+```html
+<!-- Explicit type -->
+{{ 'john@example.com' | mask: 'email' }}
+
+<!-- Default (generic) -->
+{{ 'mydata' | mask }}
+
+<!-- With custom options -->
+{{ 'john@example.com' | mask: 'email': { maskChar: '#', endLength: 2 } }}
+
+<!-- With stored options -->
+<p>{{ email | mask: 'email': maskOptions }}</p>
+```
+
+```typescript
+export class MyComponent {
+  email = 'john@example.com';
+  maskOptions: IMaskOption = { maskChar: '#', endLength: 2 };
+}
+```
+
+---
+
+## Best Practices
+
+- Use `inject(DataMaskService)` for dependency injection
+- Apply masking at the presentation layer, not storage
+- Use `DATA_MASK_CONFIG` provider for app-wide defaults
+- Use pipes in templates for simple masking
+- Use type-safe masking rules for consistent behavior
+- Implement conditional masking based on user role/permissions
+
+## Performance
+
+- **Zero dependencies** - Only Angular core
+- **~2KB minified** - Minimal bundle impact
+- **No regex** - Pure string operations
+- **Stateless** - All operations are pure functions
+
+## Browser Support
+
+All modern browsers (ES2015+)
+
+## License
+
+MIT

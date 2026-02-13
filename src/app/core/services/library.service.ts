@@ -23,15 +23,15 @@ export class LibraryService {
       id: 'data-mask',
       name: 'Data Mask',
       version: '1.0.0',
-      description: 'Librería para enmascarar datos sensibles como números de teléfono, emails y cuentas bancarias.',
-      component: null as any, // Será inyectado en runtime si es necesario
+      description: 'Library to mask sensitive data such as phone numbers, emails and bank accounts.',
+      component: null as any, // Will be injected at runtime if necessary
       sections: [
-        { id: 'introduction', title: 'Introducción' },
-        { id: 'installation', title: 'Instalación' },
-        { id: 'quick-start', title: 'Inicio Rápido' },
-        { id: 'api-reference', title: 'Referencia de API' },
-        { id: 'examples', title: 'Ejemplos' },
-        { id: 'advanced', title: 'Uso Avanzado' }
+        { id: 'introduction', title: 'Introduction' },
+        { id: 'installation', title: 'Installation' },
+        { id: 'quick-start', title: 'Quick Start' },
+        { id: 'api-reference', title: 'API Reference' },
+        { id: 'examples', title: 'Examples' },
+        { id: 'advanced', title: 'Advanced Usage' }
       ]
     }
   ];

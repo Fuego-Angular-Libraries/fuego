@@ -1,24 +1,24 @@
-# Estructura del Proyecto Fuego
+# Fuego Project Structure
 
-## Descripción General
+## Overview
 
-Fuego es una colección modular de librerías Angular especializadas, organizadas con una arquitectura limpia y escalable basada en características (feature-based architecture).
+Fuego is a modular collection of specialized Angular libraries, organized with a clean and scalable architecture based on features (feature-based architecture).
 
-## Estructura de Carpetas
+## Folder Structure
 
 ```
 src/app/
-├── core/                          # Servicios y configuración de aplicación
+├── core/                          # Application services and configuration
 │   └── services/
-│       └── library.service.ts     # Servicio central de librerías
+│       └── library.service.ts     # Central library service
 │
-├── features/                      # Módulos de características principales
-│   ├── home/                      # Página principal del proyecto
+├── features/                      # Main feature modules
+│   ├── home/                      # Project home page
 │   │   ├── home.component.ts
 │   │   ├── home.component.html
 │   │   └── home.component.css
 │   │
-│   └── documentation/             # Módulo de documentación de librerías
+│   └── documentation/             # Library documentation module
 │       ├── pages/
 │       │   └── library-documentation/
 │       │       ├── library-documentation.component.ts
@@ -31,42 +31,42 @@ src/app/
 │               ├── data-mask-documentation.component.html
 │               └── data-mask-documentation.component.css
 │
-├── shared/                        # Componentes y servicios compartidos
+├── shared/                        # Shared components and services
 │   └── components/
-│       ├── search-dialog/         # Diálogo de búsqueda global
+│       ├── search-dialog/         # Global search dialog
 │       │   ├── search-dialog.component.ts
 │       │   ├── search-dialog.component.html
 │       │   └── search-dialog.component.css
 │       │
-│       └── library-nav-aside/     # Navegación lateral de librerías
+│       └── library-nav-aside/     # Library side navigation
 │           ├── library-nav-aside.component.ts
 │           ├── library-nav-aside.component.html
 │           └── library-nav-aside.component.css
 │
-├── app.component.ts               # Componente raíz
+├── app.component.ts               # Root component
 ├── app.component.html
 ├── app.component.css
-├── app.routes.ts                  # Configuración de rutas
-└── README.md                       # Este archivo
+├── app.routes.ts                  # Route configuration
+└── README.md                       # This file
 ```
 
-## Principios de Organización
+## Organization Principles
 
 ### Core
-- Contiene servicios y lógica de la aplicación
-- **LibraryService**: Proporciona datos de librerías, secciones y gestión de componentes dinámicos
+- Contains application services and logic
+- **LibraryService**: Provides library data, sections, and dynamic component management
 
 ### Features
-- Componentes de página y características principales
-- **home**: Página de inicio con presentación del proyecto
-- **documentation**: Módulo de documentación con rutas específicas por librería
+- Page components and main features
+- **home**: Home page with project presentation
+- **documentation**: Documentation module with library-specific routes
 
 ### Shared
-- Componentes reutilizables en toda la aplicación
-- **search-dialog**: Búsqueda global con acceso mediante tecla "/"
-- **library-nav-aside**: Navegación lateral compartida entre páginas de documentación
+- Reusable components throughout the application
+- **search-dialog**: Global search with "/" keyboard shortcut
+- **library-nav-aside**: Side navigation shared between documentation pages
 
-## Rutas Principales
+## Main Routes
 
 | Ruta | Componente | Descripción |
 |------|-----------|-------------|
@@ -93,40 +93,40 @@ src/app/
 - **Navegación por Anclas**: Desplazamiento suave entre secciones
 - **Intersection Observer**: Tracking automático de sección visible
 
-## Cómo Agregar una Nueva Librería
+## How to Add a New Library
 
-1. **Crear componente de documentación**:
+1. **Create documentation component**:
    ```bash
-   src/app/features/documentation/components/nueva-libreria-documentation/
+   src/app/features/documentation/components/new-library-documentation/
    ```
 
-2. **Crear archivos componente**:
-   - `nueva-libreria-documentation.component.ts`
-   - `nueva-libreria-documentation.component.html`
-   - `nueva-libreria-documentation.component.css`
+2. **Create component files**:
+   - `new-library-documentation.component.ts`
+   - `new-library-documentation.component.html`
+   - `new-library-documentation.component.css`
 
-3. **Actualizar LibraryService**:
+3. **Update LibraryService**:
    ```typescript
-   // En src/app/core/services/library.service.ts
-   import { NuevaLibreriaDocumentationComponent } from '../../features/documentation/components/nueva-libreria-documentation/nueva-libreria-documentation.component';
+   // In src/app/core/services/library.service.ts
+   import { NewLibraryDocumentationComponent } from '../../features/documentation/components/new-library-documentation/new-library-documentation.component';
 
    private libraries: LibraryInfo[] = [
      // ... Data Mask
      {
-       id: 'nueva-libreria',
-       name: 'Nueva Librería',
+       id: 'new-library',
+       name: 'New Library',
        version: '1.0.0',
-       description: 'Descripción de la librería',
-       component: NuevaLibreriaDocumentationComponent,
+       description: 'Description of the library',
+       component: NewLibraryDocumentationComponent,
        sections: [
-         { id: 'introduction', title: 'Introducción' },
-         // ... más secciones
+         { id: 'introduction', title: 'Introduction' },
+         // ... more sections
        ]
      }
    ];
    ```
 
-4. **La navegación se actualiza automáticamente** gracias a la estructura data-driven del servicio.
+4. **Navigation updates automatically** thanks to the data-driven structure of the service.
 
 ## Convenciones de Código
 

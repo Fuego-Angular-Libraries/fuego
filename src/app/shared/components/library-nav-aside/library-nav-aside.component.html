@@ -6,7 +6,7 @@
         [class.expanded]="isLibraryExpanded(library.id)"
         [class.active]="activeLibrary?.id === library.id"
         (click)="toggleLibraryExpanded(library.id)"
-        [attr.aria-label]="'Expandir ' + library.name"
+        [attr.aria-label]="'Expand ' + library.name"
       >
         <div class="button-content">
           <span class="chevron" [class.rotated]="isLibraryExpanded(library.id)">
@@ -29,7 +29,7 @@
           class="section-button"
           [class.active]="activeSectionId === section.id"
           (click)="sectionSelected.emit(section.id)"
-          [attr.aria-label]="'Ir a sección ' + section.title"
+          [attr.aria-label]="'Go to section ' + section.title"
           [attr.aria-current]="activeSectionId === section.id ? 'page' : 'false'"
         >
           {{ section.title }}

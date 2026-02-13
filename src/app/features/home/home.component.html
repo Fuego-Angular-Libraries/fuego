@@ -1,106 +1,103 @@
-<!-- Templates reutilizables -->
-<ng-template #featureItem let-icon="icon" let-title="title" let-description="description">
-  <div class="feature-item" role="listitem">
-    <div class="feature-icon" aria-hidden="true">{{ icon }}</div>
-    <h3>{{ title }}</h3>
-    <p>{{ description }}</p>
-  </div>
-</ng-template>
-
 <!-- Hero Section -->
 <section class="hero">
+  <video autoplay muted loop playsinline class="hero-video" aria-hidden="true">
+    <source src="assets/hero_video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-glow-fallback"></div>
+  <div class="hero-overlay"></div>
+
   <div class="hero-content">
+    <!-- Hero Title -->
     <h1 class="hero-title">
-      <span class="gradient-text">fuego</span> Angular Libraries
+      <span class="gradient-text">fuego</span>
     </h1>
+
+    <!-- Hero Subtitle -->
+    <h2 class="hero-subtitle-title">Angular Libraries</h2>
     <p class="hero-subtitle">
-      Conjunto modular de librerías Angular de alta rendimiento y seguridad
+      A modular set of high-performance Angular libraries for modern development
     </p>
+
+    <!-- Hero CTA -->
     <div class="hero-cta">
-      <button class="btn btn-primary" (click)="scrollToSection('libraries')" aria-label="Explorar librerías disponibles">
-        Explorar Librerías
-      </button>
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="Ver en GitHub (abre en nueva ventana)">
-        Ver en GitHub
-      </a>
+      <app-button
+        [label]="'Explore Libraries'"
+        variant="primary"
+        type="button"
+        [ariaLabel]="'Explore available libraries'"
+        (click)="scrollToSection('libraries')"
+      ></app-button>
+      <app-button
+        [label]="'View on GitHub'"
+        variant="secondary"
+        [href]="'https://github.com'"
+        [target]="'_blank'"
+        [isExternal]="true"
+        [ariaLabel]="'View on GitHub (opens in new window)'"
+      ></app-button>
     </div>
   </div>
-  <div class="hero-glow"></div>
 </section>
 
 <!-- Libraries Section -->
 <section id="libraries" class="libraries-section">
-  <div class="section-header">
-    <h2>Catálogo de Librerías</h2>
-    <p>Soluciones especializadas para tus necesidades Angular</p>
-  </div>
+  <!-- Section Header -->
+  <app-section-header
+    title="Library Catalog"
+    subtitle="Specialized solutions for your Angular needs"
+  ></app-section-header>
 
+  <!-- Libraries Grid -->
   <div class="libraries-grid" role="list">
-    <article *ngFor="let lib of libraries" class="library-card" role="listitem">
-      <div class="card-header">
-        <div class="icon-container">
-          {{ lib.icon }}
-        </div>
-        <div class="card-title-group">
-          <h3>{{ lib.name }}</h3>
-          <span class="version-badge">v{{ lib.version }}</span>
-        </div>
-        <div class="status-badge" [ngClass]="'status-' + lib.status">
-          {{ lib.status | uppercase }}
-        </div>
-      </div>
-
-      <p class="card-description">{{ lib.description }}</p>
-
-      <div *ngIf="lib.badge" class="feature-badge">
-        {{ lib.badge }}
-      </div>
-
-      <div class="features-list">
-        <h4>Características:</h4>
-        <ul>
-          <li *ngFor="let feature of lib.features">
-            <span class="feature-dot"></span>
-            {{ feature }}
-          </li>
-        </ul>
-      </div>
-
-      <div class="card-footer">
-        <button class="btn btn-primary" (click)="openLibraryDocs(lib.id)" [attr.aria-label]="'Ver documentación de ' + lib.name">
-          Ver Documentación
-        </button>
-      </div>
-    </article>
+    <app-library-card
+      *ngFor="let library of libraries"
+      [data]="library"
+      (viewDocs)="openLibraryDocs($event)"
+    ></app-library-card>
   </div>
 </section>
 
 <!-- Features Section -->
 <section id="features" class="features-section">
-  <div class="section-header">
-    <h2>Por qué Fuego</h2>
-    <p>Diseñado para desarrolladores modernos</p>
-  </div>
+  <!-- Section Header -->
+  <app-section-header
+    title="Why Choose Fuego"
+    subtitle="Built for developers who want speed and security"
+  ></app-section-header>
 
+  <!-- Features Grid -->
   <div class="features-grid" role="list">
-    <ng-container *ngFor="let feature of features">
-      <ng-container *ngTemplateOutlet="featureItem; context: { icon: feature.icon, title: feature.title, description: feature.description }"></ng-container>
-    </ng-container>
+    <app-feature-card
+      *ngFor="let feature of features"
+      [icon]="feature.icon"
+      [title]="feature.title"
+      [description]="feature.description"
+    ></app-feature-card>
   </div>
 </section>
 
 <!-- CTA Section -->
 <section class="cta-section">
-  <div class="cta-content">
-    <h2>Comienza Ahora</h2>
-    <p>Integra Fuego en tu proyecto Angular y mejora tu flujo de desarrollo</p>
+  <article class="cta-content">
+    <h2>Get Started</h2>
+    <p>Integrate Fuego into your Angular project and improve your development workflow</p>
     <div class="cta-buttons">
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Ir al repositorio en GitHub (abre en nueva ventana)">
-        Ir a GitHub
-      </a>
-      <a href="https://www.npmjs.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="Visitar NPM Registry (abre en nueva ventana)">
-        NPM Registry
-      </a>
+      <app-button
+        [label]="'Go to GitHub'"
+        variant="primary"
+        [href]="'https://github.com'"
+        [target]="'_blank'"
+        [isExternal]="true"
+        [ariaLabel]="'Go to GitHub repository (opens in new window)'"
+      ></app-button>
+      <app-button
+        [label]="'NPM Registry'"
+        variant="secondary"
+        [href]="'https://www.npmjs.com'"
+        [target]="'_blank'"
+        [isExternal]="true"
+        [ariaLabel]="'Visit NPM Registry (opens in new window)'"
+      ></app-button>
     </div>
-  </div>
+  </article>
 </section>

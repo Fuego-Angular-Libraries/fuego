@@ -24,22 +24,22 @@ export class SearchDialogComponent {
   searchQuery = '';
   searchResults: SearchResult[] = [];
 
-  // Data para búsqueda
+  // Data for search
   private searchableData: SearchResult[] = [
     // Libraries
-    { id: 'data-mask', type: 'library', title: 'Data Mask', description: 'Enmascarar datos sensibles', sectionId: 'libraries' },
+    { id: 'data-mask', type: 'library', title: 'Data Mask', description: 'Mask sensitive data', sectionId: 'libraries' },
 
     // Features
-    { id: 'performance', type: 'feature', title: 'Rendimiento', description: 'Librerías optimizadas con tamaño mínimo', sectionId: 'features' },
-    { id: 'security', type: 'feature', title: 'Seguridad', description: 'Protección de datos sensibles', sectionId: 'features' },
-    { id: 'modular', type: 'feature', title: 'Modular', description: 'Usa solo lo que necesitas', sectionId: 'features' },
-    { id: 'docs', type: 'feature', title: 'Documentado', description: 'API clara con ejemplos', sectionId: 'features' },
-    { id: 'modern', type: 'feature', title: 'Moderno', description: 'Angular 19+ y TypeScript', sectionId: 'features' },
-    { id: 'maintained', type: 'feature', title: 'Mantenido', description: 'Actualizaciones regulares', sectionId: 'features' },
+    { id: 'performance', type: 'feature', title: 'Performance', description: 'Optimized libraries with minimal size', sectionId: 'features' },
+    { id: 'security', type: 'feature', title: 'Security', description: 'Protection of sensitive data', sectionId: 'features' },
+    { id: 'modular', type: 'feature', title: 'Modular', description: 'Use only what you need', sectionId: 'features' },
+    { id: 'docs', type: 'feature', title: 'Documented', description: 'Clear API with examples', sectionId: 'features' },
+    { id: 'modern', type: 'feature', title: 'Modern', description: 'Angular 19+ and TypeScript', sectionId: 'features' },
+    { id: 'maintained', type: 'feature', title: 'Maintained', description: 'Regular updates', sectionId: 'features' },
 
     // Sections
-    { id: 'libraries-section', type: 'section', title: 'Catálogo de Librerías', description: 'Soluciones especializadas', sectionId: 'libraries' },
-    { id: 'features-section', type: 'section', title: 'Por qué Fuego', description: 'Diseñado para desarrolladores', sectionId: 'features' }
+    { id: 'libraries-section', type: 'section', title: 'Library Catalog', description: 'Specialized solutions', sectionId: 'libraries' },
+    { id: 'features-section', type: 'section', title: 'Why Fuego', description: 'Designed for developers', sectionId: 'features' }
   ];
 
   @HostListener('document:keydown', ['$event'])

@@ -26,7 +26,7 @@ export class LibraryNavAsideComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    // Cuando activeLibrary cambia, expandir esa librería automáticamente
+    // When activeLibrary changes, expand that library automatically
     if (changes['activeLibrary'] && this.activeLibrary) {
       this.expandedLibraries.clear();
       this.expandedLibraries.add(this.activeLibrary.id);
@@ -34,7 +34,7 @@ export class LibraryNavAsideComponent implements OnChanges {
   }
 
   toggleLibraryExpanded(libraryId: string): void {
-    // Siempre navegar a la librería seleccionada
+    // Always navigate to the selected library
     this.librarySelected.emit(libraryId);
 
     // Toggle expand/collapse
